@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Fuego & Carbón | Hamburguesas & Salchipapas en Barranquilla</title>
+  
+  <!-- =====================================================================
+       CONFIGURACIÓN RÁPIDA PARA EL DUEÑO DEL RESTAURANTE / DESARROLLADOR:
+       1. Para cambiar el número de WhatsApp, edita la variable 'BUSINESS_CONFIG.whatsapp' en el <script> abajo.
+       2. Para cambiar los productos y precios, edita el array 'PRODUCTS' en el <script>.
+       3. Para cambiar los textos o nombre del negocio, busca 'BUSINESS_CONFIG' abajo.
+       ===================================================================== -->
+
+  <!-- Google Fonts: Bebas Neue (Titulares llamativos), Caveat (Script artesanal), Plus Jakarta Sans (Texto limpio) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'canvas': '#0A0C10',
+            'card-bg': '#121620',
+            'card-subtle': '#181E2B',
+            'border-soft': '#232A3B',
+            'honey': '#FFC400',
+            'honey-light': '#FFE066',
+            'burnt-orange': '#ED7328',
+            'orange-glow': '#FF5A1F',
+            'whatsapp-green': '#25D366',
+            'whatsapp-hover': '#1EBE5D',
+            'soft-sand': '#D2B68C'
+          },
+          fontFamily: {
+            'display': ['"Bebas Neue"', 'sans-serif'],
+            'script': ['"Caveat"', 'cursive'],
+            'sans': ['"Plus Jakarta Sans"', 'sans-serif']
+          },
+          letterSpacing: {
+            'ultra': '0.22em',
+            'caps': '0.14em'
+          },
+          boxShadow: {
+            'glow-orange': '0 0 25px -5px rgba(237, 115, 40, 0.45)',
+            'glow-gold': '0 0 25px -5px rgba(255, 196, 0, 0.4)',
+            'glow-whatsapp': '0 0 25px -3px rgba(37, 211, 102, 0.45)',
+            'card-elevated': 'rgba(0, 0, 0, 0.4) 0px 14px 35px 0px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados y utilidades de microanimación */
+    body {
+      background-color: #0A0C10;
+      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0A0C10;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #232A3B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ED7328;
+    }
+
+    /* Ocultar barra en scroll horizontal de categorías en móvil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Pulso suave */
+    @keyframes pulse-subtle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.03); }
+    }
+    .animate-pulse-subtle {
+      animation: pulse-subtle 3s infinite ease-in-out;
+    }
+
+    /* Blobs de fondo orgánicos */
+    .blob-bg {
+      position: absolute;
+      filter: blur(75px);
+      z-index: 0;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body class="relative min-h-screen pb-32 selection:bg-burnt-orange selection:text-white">
+
+  <!-- ==============================================================
+       BANNER SUPERIOR PARA VENDERLE AL DUEÑO DEL RESTAURANTE (PITCH)
+       Puedes ocultar o eliminar este banner si ya estás en producción.
+       ============================================================== -->
+  <div id="pitch-banner" class="bg-gradient-to-r from-burnt-orange via-honey to-burnt-orange text-black font-semibold text-xs py-2 px-3 text-center sticky top-0 z-50 shadow-md transition-all duration-300">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 text-left text-[11px] sm:text-xs">
+        <span class="text-sm">💼</span>
+        <span><strong>Propuesta para Dueño de Restaurante:</strong> Página de pedidos directos por WhatsApp • <strong>0% comisiones</strong> a Rappi.</span>
+      </div>
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <button onclick="openPitchModal()" class="bg-black text-white hover:bg-white hover:text-black transition-all px-2.5 py-1 rounded-full text-[10px] tracking-caps uppercase font-bold">
+          Ver Beneficios
+        </button>
+        <button onclick="closePitchBanner()" class="text-black hover:text-gray-800 text-sm font-bold px-1" title="Cerrar banner">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luces ambientales orgánicas de fondo (Inspiración Pa'lais / dark luxury) -->
+  <div class="blob-bg top-10 -left-20 w-80 h-80 bg-burnt-orange rounded-full"></div>
+  <div class="blob-bg top-96 -right-20 w-96 h-96 bg-honey rounded-full"></div>
+  <div class="blob-bg bottom-40 left-1/3 w-80 h-80 bg-burnt-orange rounded-full"></div>
+
+  <!-- ==============================================================
+       NAVBAR SUPERIOR STICKY
+       ============================================================== -->
+  <header class="sticky top-0 z-40 bg-canvas/90 backdrop-blur-md border-b border-border-soft transition-all duration-300">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      
+      <!-- Logo y Nombre del Negocio -->
+      <!-- [CONFIGURABLE: Cambia el nombre o inserta tu etiqueta <img> con tu logo] -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-burnt-orange to-honey flex items-center justify-center text-black font-display text-2xl shadow-glow-orange group-hover:scale-105 transition-transform">
+          🔥
+        </div>
+        <div>
+          <span class="block font-display text-2xl tracking-wide text-white leading-none">
+            FUEGO & CARBÓN
+          </span>
+          <span class="block font-script text-honey text-sm leading-none mt-0.5">
+            Sabor Quillero con To' los Juguetes
+          </span>
+        </div>
+      </a>
+
+      <!-- Acciones de cabecera -->
+      <div class="flex items-center gap-2">
+        <!-- Indicador en vivo: Abierto -->
+        <div class="hidden sm:flex items-center gap-1.5 bg-card-bg border border-border-soft px-3 py-1.5 rounded-full text-[11px] font-semibold text-gray-300">
+          <span class="w-2 h-2 rounded-full bg-whatsapp-green animate-ping"></span>
+          <span>Abierto Ahora</span>
+        </div>
+
+        <!-- Botón rápido WhatsApp Directo -->
+        <a id="nav-direct-wa" href="https://wa.me/573000000000?text=Hola!%20Quiero%20hacer%20una%20consulta%20del%20menú" target="_blank" class="hidden xs:flex items-center gap-1.5 bg-whatsapp-green hover:bg-whatsapp-hover text-black font-bold text-xs px-3 py-2 rounded-full transition-all duration-200">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          <span>Chat</span>
+        </a>
+
+        <!-- Botón Mini Carrito en Barra -->
+        <button onclick="toggleCartModal()" class="relative p-2.5 rounded-full bg-card-bg hover:bg-card-subtle border border-border-soft text-white transition-all flex items-center justify-center" aria-label="Abrir Carrito">
+          <svg class="w-5 h-5 text-honey" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          <span id="nav-cart-badge" class="absolute -top-1.5 -right-1.5 bg-burnt-orange text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-canvas scale-0 transition-transform duration-200">
+            0
+          </span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4">
+
+    <!-- ==============================================================
+         1. HERO SECTION (IMPACTO DIRECTO EN MENOS DE 3 SEGUNDOS)
+         ============================================================== -->
+    <section class="pt-6 pb-8 md:pt-10 md:pb-12 text-center relative z-10">
+      
+      <!-- Etiqueta de domicilios rápidos en Barranquilla (Mobile-First) -->
+      <div class="inline-flex items-center gap-2 bg-burnt-orange/15 border border-burnt-orange/40 rounded-full py-1.5 px-3.5 mb-4 backdrop-blur-sm animate-pulse-subtle">
+        <span class="flex h-2 w-2 rounded-full bg-burnt-orange"></span>
+        <span class="text-[11px] sm:text-xs font-bold tracking-ultra uppercase text-honey">
+          ⚡ DOMICILIOS RÁPIDOS EN BARRANQUILLA • 30-40 MIN
+        </span>
+      </div>
+
+      <!-- Título Impactante (Bebas Neue Display) -->
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl tracking-wide uppercase text-white leading-[0.92] mb-3">
+        HAMBURGUESAS ARTESANALES <br class="hidden xs:inline">
+        <span class="bg-gradient-to-r from-honey via-burnt-orange to-honey bg-clip-text text-transparent">
+          & SALCHIPAPAS SALVAJES
+        </span>
+      </h1>
+
+      <!-- Subtítulo Emocional Estilo Script (Caveat de la guía de estilo) -->
+      <p class="font-script text-2xl sm:text-3xl text-gray-300 max-w-lg mx-auto mb-6 leading-tight">
+        "Con to' los juguetes, queso costeño fundido y carne 100% al carbón... directo a tu puerta calientico."
+      </p>
+
+      <!-- Botones de Acción Inmediata (CTA de alta conversión estilo pill 32px) -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 max-w-md mx-auto mb-7">
+        <a href="#menu-section" class="w-full sm:w-auto flex-1 bg-gradient-to-r from-burnt-orange to-orange-glow hover:from-orange-glow hover:to-burnt-orange text-white font-bold text-sm tracking-caps uppercase py-3.5 px-7 rounded-full shadow-glow-orange hover:scale-[1.02] active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+          <span>Hacer Pedido Ahora</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path></svg>
+        </a>
+        <a href="https://wa.me/573000000000?text=Hola!%20Quiero%20saber%20cuál%20es%20la%20promo%20del%20día%20en%20Barranquilla" target="_blank" class="w-full sm:w-auto bg-card-bg hover:bg-card-subtle border-2 border-honey text-honey font-bold text-sm tracking-caps uppercase py-3.5 px-6 rounded-full hover:shadow-glow-gold hover:scale-[1.02] active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+          <span>🔥 Promo del Día</span>
+        </a>
+      </div>
+
+      <!-- Métricas de Confianza (Social Proof en el Hero) -->
+      <div class="grid grid-cols-3 gap-2 max-w-md mx-auto pt-3 border-t border-border-soft/60 text-center">
+        <div>
+          <div class="text-honey font-bold text-base sm:text-lg">⭐ 4.9 / 5.0</div>
+          <div class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">+1.2k Clientes</div>
+        </div>
+        <div class="border-x border-border-soft/60">
+          <div class="text-white font-bold text-base sm:text-lg">🛵 35 min</div>
+          <div class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Promedio Quilla</div>
+        </div>
+        <div>
+          <div class="text-whatsapp-green font-bold text-base sm:text-lg">0% Fila</div>
+          <div class="text-[10px] sm:text-xs text-gray-400 uppercase tracking-wider">Directo al WhatsApp</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Divisor curvo orgánico sutil (Inspirado en Pa'lais Style Reference) -->
+    <div class="w-full overflow-hidden leading-none my-2 opacity-40">
+      <svg viewBox="0 0 1200 60" preserveAspectRatio="none" class="relative block w-full h-4 sm:h-6 fill-border-soft">
+        <path d="M0,0 C150,50 350,0 500,30 C650,60 900,10 1200,40 L1200,60 L0,60 Z"></path>
+      </svg>
+    </div>
+
+    <!-- ==============================================================
+         2. MENÚ INTERACTIVO (CATEGORÍAS + FILTROS + TARJETAS)
+         ============================================================== -->
+    <section id="menu-section" class="py-6 scroll-mt-24">
+      
+      <!-- Encabezado de Sección -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-2">
+        <div>
+          <span class="text-burnt-orange font-bold text-xs uppercase tracking-ultra block">
+            NUESTRA CARTA CURRAMBERA
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-wide">
+            ARMA TU PEDIDO EN 1 CLIC
+          </h2>
+        </div>
+        <p class="text-xs text-gray-400">
+          Precios en pesos colombianos ($ COP) • Salsas de la casa incluidas
+        </p>
+      </div>
+
+      <!-- Buscador Rápido -->
+      <div class="relative mb-5">
+        <input 
+          id="search-input" 
+          type="text" 
+          placeholder="Busca por nombre o ingrediente (ej. queso costeño, tocineta, smash...)" 
+          class="w-full bg-card-bg border border-border-soft focus:border-honey text-sm rounded-full py-3 pl-11 pr-4 text-white placeholder-gray-500 outline-none transition-all shadow-inner"
+          oninput="handleSearch(this.value)"
+        >
+        <svg class="w-5 h-5 text-gray-400 absolute left-4 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+        </svg>
+      </div>
+
+      <!-- Selector de Categorías Horizontal (Scrollable Mobile-First) -->
+      <div class="sticky top-[61px] z-30 bg-canvas/95 backdrop-blur-md py-2.5 -mx-4 px-4 border-y border-border-soft/60 mb-6">
+        <div class="flex gap-2 overflow-x-auto no-scrollbar py-0.5" id="category-pills">
+          <button onclick="filterCategory('todos')" class="cat-pill active flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-caps bg-burnt-orange text-white shadow-glow-orange transition-all">
+            🔥 Todos
+          </button>
+          <button onclick="filterCategory('hamburguesas')" class="cat-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-caps bg-card-bg hover:bg-card-subtle text-gray-300 border border-border-soft transition-all">
+            🍔 Hamburguesas
+          </button>
+          <button onclick="filterCategory('salchipapas')" class="cat-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-caps bg-card-bg hover:bg-card-subtle text-gray-300 border border-border-soft transition-all">
+            🍟 Salchipapas
+          </button>
+          <button onclick="filterCategory('picadas')" class="cat-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-caps bg-card-bg hover:bg-card-subtle text-gray-300 border border-border-soft transition-all">
+            🥩 Picadas & Desgranados
+          </button>
+          <button onclick="filterCategory('bebidas')" class="cat-pill flex-shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-caps bg-card-bg hover:bg-card-subtle text-gray-300 border border-border-soft transition-all">
+            🥤 Bebidas Frías
+          </button>
+        </div>
+      </div>
+
+      <!-- Grid de Productos (Renderizado dinámico con JS) -->
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <!-- Inyectado por JavaScript -->
+      </div>
+
+      <!-- Estado vacío cuando no hay resultados de búsqueda -->
+      <div id="no-results" class="hidden text-center py-12 bg-card-bg/40 rounded-2xl border border-dashed border-border-soft">
+        <div class="text-4xl mb-2">🍽️</div>
+        <h3 class="font-display text-2xl text-white">No encontramos ese antojo</h3>
+        <p class="text-gray-400 text-sm max-w-xs mx-auto mt-1 mb-4">Intenta buscando con otra palabra o revisa todas nuestras categorías.</p>
+        <button onclick="resetFilters()" class="bg-burnt-orange text-white text-xs font-bold uppercase px-4 py-2 rounded-full">
+          Ver Todo el Menú
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ==============================================================
+         4. SECCIÓN DE PRUEBA SOCIAL (RESEÑAS REALES DE BARRANQUILLA)
+         ============================================================== -->
+    <section class="py-10 border-t border-border-soft relative">
+      <div class="text-center mb-8">
+        <span class="text-honey font-bold text-xs uppercase tracking-ultra block">
+          LO QUE DICE LA GENTE EN LA ARENOSA
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl text-white uppercase tracking-wide">
+          CLIENTES QUE YA NO COMEN CUENTO
+        </h2>
+        <p class="font-script text-2xl text-gray-300 mt-1">
+          "Piden directo, les llega volando y con to' el sabor intacto"
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        
+        <!-- Reseña 1 -->
+        <div class="bg-card-bg border border-border-soft p-5 rounded-2xl shadow-card-elevated flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex text-honey text-sm">★★★★★</div>
+              <span class="text-[10px] text-gray-400 bg-canvas px-2 py-0.5 rounded-full border border-border-soft">
+                Hace 2 días
+              </span>
+            </div>
+            <p class="text-gray-200 text-xs sm:text-sm leading-relaxed mb-4">
+              "Nojoda, esa <strong>Salchipapa Salvaje</strong> con queso costeño frito es de otro planeta! La pedí un sábado en la noche para Villa Campestre y en 32 minutos estaba en la puerta del edificio calientica. 10 de 10."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-border-soft/60">
+            <div class="w-9 h-9 rounded-full bg-burnt-orange/20 border border-burnt-orange flex items-center justify-center text-burnt-orange font-bold text-xs">
+              AC
+            </div>
+            <div>
+              <div class="font-bold text-xs text-white">Andrés Camargo V.</div>
+              <div class="text-[10px] text-gray-400">Sector Alto Prado • Domicilio</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reseña 2 -->
+        <div class="bg-card-bg border border-border-soft p-5 rounded-2xl shadow-card-elevated flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex text-honey text-sm">★★★★★</div>
+              <span class="text-[10px] text-gray-400 bg-canvas px-2 py-0.5 rounded-full border border-border-soft">
+                Ayer
+              </span>
+            </div>
+            <p class="text-gray-200 text-xs sm:text-sm leading-relaxed mb-4">
+              "La <strong>Doble Candela Smash</strong> no le envidia nada a ningún restaurante gourmet de Bogotá o Medellín. Y pedir por este link es una maravilla: no hay que descargar apps pesadas ni pagar comisiones extra."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-border-soft/60">
+            <div class="w-9 h-9 rounded-full bg-honey/20 border border-honey flex items-center justify-center text-honey font-bold text-xs">
+              VC
+            </div>
+            <div>
+              <div class="font-bold text-xs text-white">Valeria Char P.</div>
+              <div class="text-[10px] text-gray-400">Barrio El Golf • Domicilio</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reseña 3 -->
+        <div class="bg-card-bg border border-border-soft p-5 rounded-2xl shadow-card-elevated flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div class="flex text-honey text-sm">★★★★★</div>
+              <span class="text-[10px] text-gray-400 bg-canvas px-2 py-0.5 rounded-full border border-border-soft">
+                Hace 3 días
+              </span>
+            </div>
+            <p class="text-gray-200 text-xs sm:text-sm leading-relaxed mb-4">
+              "Pedimos la <strong>Picada Familiar</strong> para ver el partido del Junior y qué salvajada. La butifarra y el chicharrón con la tártara son adictivos. Llegó con todo organizado y con cambio exacto."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-3 border-t border-border-soft/60">
+            <div class="w-9 h-9 rounded-full bg-whatsapp-green/20 border border-whatsapp-green flex items-center justify-center text-whatsapp-green font-bold text-xs">
+              JL
+            </div>
+            <div>
+              <div class="font-bold text-xs text-white">Jorge Luis B.</div>
+              <div class="text-[10px] text-gray-400">Barrio Boston • Domicilio</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==============================================================
+         HORARIOS, UBICACIÓN Y COBERTURA EN BARRANQUILLA
+         ============================================================== -->
+    <section class="py-8 border-t border-border-soft">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        
+        <!-- Tarjeta de Horarios -->
+        <div class="bg-card-bg border border-border-soft p-5 rounded-2xl">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xl">🕒</span>
+            <h3 class="font-display text-2xl text-white tracking-wide">HORARIOS DE ATENCIÓN</h3>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
+            <li class="flex justify-between pb-1.5 border-b border-border-soft/60">
+              <span class="text-gray-400">Lunes a Jueves:</span>
+              <span class="font-semibold text-white">5:00 PM – 12:00 AM</span>
+            </li>
+            <li class="flex justify-between pb-1.5 border-b border-border-soft/60">
+              <span class="text-gray-400">Viernes y Sábados:</span>
+              <span class="font-bold text-honey">4:30 PM – 2:30 AM (Madrugada)</span>
+            </li>
+            <li class="flex justify-between">
+              <span class="text-gray-400">Domingos y Festivos:</span>
+              <span class="font-semibold text-white">4:30 PM – 1:00 AM</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tarjeta de Cobertura y Sede -->
+        <div class="bg-card-bg border border-border-soft p-5 rounded-2xl">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xl">📍</span>
+            <h3 class="font-display text-2xl text-white tracking-wide">PUNTO Y COBERTURA</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-gray-300 mb-2">
+            <strong>Punto Central:</strong> Cra 51B # 82-45, Barrio Alto Prado, Barranquilla.
+          </p>
+          <div class="text-xs text-gray-400">
+            <strong>Zonas con Domicilio Express:</strong>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="bg-canvas border border-border-soft text-[10px] px-2 py-0.5 rounded-full text-gray-300">Alto Prado</span>
+              <span class="bg-canvas border border-border-soft text-[10px] px-2 py-0.5 rounded-full text-gray-300">Villa Santos</span>
+              <span class="bg-canvas border border-border-soft text-[10px] px-2 py-0.5 rounded-full text-gray-300">Riomar</span>
+              <span class="bg-canvas border border-border-soft text-[10px] px-2 py-0.5 rounded-full text-gray-300">El Golf</span>
+              <span class="bg-canvas border border-border-soft text-[10px] px-2 py-0.5 rounded-full text-gray-300">Boston</span>
+              <span class="bg-canvas border border-border-soft text-[10px] px-2 py-0.5 rounded-full text-gray-300">Recreo</span>
+              <span class="bg-canvas border border-border-soft text-[10px] px-2 py-0.5 rounded-full text-gray-300">Miramar</span>
+              <span class="bg-canvas border border-border-soft text-[10px] px-2 py-0.5 rounded-full text-gray-300">Villa Campestre</span>
+              <span class="bg-canvas border border-border-soft text-[10px] px-2 py-0.5 rounded-full text-gray-300">Soledad (Metropolitana)</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer Discreto -->
+    <footer class="pt-6 pb-12 text-center text-xs text-gray-500 border-t border-border-soft/40">
+      <p class="font-display text-xl text-gray-400 tracking-wider mb-1">FUEGO & CARBÓN BARRANQUILLA</p>
+      <p class="mb-3">El verdadero sabor costeño directo a tu mesa.</p>
+      <div class="text-[11px] text-gray-600">
+        Demo interactiva para negociación B2B • Pedidos conectados directamente al WhatsApp del local.
+      </div>
+    </footer>
+
+  </main>
+
+
+  <!-- ==============================================================
+       3. BARRA FLOTANTE INFERIOR DEL CARRITO (STICKY BOTTOM BAR)
+       Se actualiza en tiempo real y calcula el total COP.
+       ============================================================== -->
+  <aside id="floating-cart-bar" class="fixed bottom-0 left-0 right-0 z-40 bg-card-bg/95 backdrop-blur-lg border-t border-border-soft py-3 px-4 shadow-2xl transition-all duration-300 translate-y-32">
+    <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+      
+      <!-- Resumen rápido clickeable para abrir el modal -->
+      <button onclick="toggleCartModal()" class="flex items-center gap-3 text-left focus:outline-none group">
+        <div class="relative">
+          <div class="w-12 h-12 rounded-full bg-burnt-orange flex items-center justify-center text-white shadow-glow-orange group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+          </div>
+          <span id="floating-count-badge" class="absolute -top-1 -right-1 bg-honey text-black text-xs font-black w-5 h-5 rounded-full flex items-center justify-center border-2 border-card-bg">
+            0
+          </span>
+        </div>
+        <div>
+          <span class="text-[11px] uppercase tracking-caps text-gray-400 block font-semibold group-hover:text-honey transition-colors">
+            Tu Pedido (<span id="floating-items-text">0 items</span>)
+          </span>
+          <span id="floating-total-price" class="text-lg sm:text-xl font-black text-white leading-none">
+            $ 0 COP
+          </span>
+        </div>
+      </button>
+
+      <!-- Botón Verde de WhatsApp Directo / Ver Pedido -->
+      <button onclick="toggleCartModal()" class="bg-whatsapp-green hover:bg-whatsapp-hover text-black font-extrabold text-xs sm:text-sm tracking-caps uppercase py-3 px-5 sm:px-7 rounded-full shadow-glow-whatsapp flex items-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+        <span>Ver & Pedir</span>
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      </button>
+
+    </div>
+  </aside>
+
+
+  <!-- ==============================================================
+       DRAWER / MODAL DEL CARRITO Y CHECKOUT DIRECTO A WHATSAPP
+       ============================================================== -->
+  <div id="cart-modal-backdrop" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 opacity-0 pointer-events-none transition-opacity duration-300" onclick="toggleCartModal()"></div>
+
+  <div id="cart-drawer" class="fixed bottom-0 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 left-0 right-0 sm:left-1/2 sm:-translate-x-1/2 sm:max-w-lg w-full max-h-[92vh] sm:max-h-[85vh] bg-card-bg border-t sm:border border-border-soft rounded-t-3xl sm:rounded-3xl z-50 flex flex-col shadow-2xl transition-transform duration-300 translate-y-full sm:translate-y-10 sm:opacity-0 sm:pointer-events-none">
+    
+    <!-- Barra superior / Header del Drawer -->
+    <div class="p-4 border-b border-border-soft flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🛍️</span>
+        <div>
+          <h3 class="font-display text-2xl text-white tracking-wide leading-none">RESUMEN DE TU PEDIDO</h3>
+          <span class="text-[11px] text-gray-400">Verifica tus productos y datos de entrega</span>
+        </div>
+      </div>
+      <button onclick="toggleCartModal()" class="w-8 h-8 rounded-full bg-canvas text-gray-400 hover:text-white flex items-center justify-center border border-border-soft">
+        ✕
+      </button>
+    </div>
+
+    <!-- Lista de productos en el carrito (Scrollable) -->
+    <div class="flex-1 overflow-y-auto p-4 space-y-3" id="cart-items-container">
+      <!-- Se inyecta con JavaScript -->
+    </div>
+
+    <!-- Formulario de Entrega y Método de Pago -->
+    <div class="p-4 bg-canvas/80 border-t border-border-soft space-y-3">
+      
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-caps text-gray-300 mb-1">
+          👤 Tu Nombre Completo *
+        </label>
+        <input 
+          id="customer-name" 
+          type="text" 
+          placeholder="Ej: Andrés Camargo" 
+          class="w-full bg-card-bg border border-border-soft focus:border-honey text-xs rounded-xl px-3 py-2.5 text-white placeholder-gray-500 outline-none"
+        >
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-caps text-gray-300 mb-1">
+            📍 Dirección y Barrio *
+          </label>
+          <input 
+            id="customer-address" 
+            type="text" 
+            placeholder="Ej: Cra 51B #84-10, El Golf, Apto 402" 
+            class="w-full bg-card-bg border border-border-soft focus:border-honey text-xs rounded-xl px-3 py-2.5 text-white placeholder-gray-500 outline-none"
+          >
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-caps text-gray-300 mb-1">
+            💳 Método de Pago
+          </label>
+          <select id="payment-method" class="w-full bg-card-bg border border-border-soft focus:border-honey text-xs rounded-xl px-3 py-2.5 text-white outline-none">
+            <option value="Efectivo">💵 Efectivo al recibir</option>
+            <option value="Transferencia Nequi">📱 Nequi</option>
+            <option value="Transferencia Daviplata">📱 Daviplata</option>
+            <option value="Datáfono Contraentrega">💳 Datáfono (Tarjeta)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-[11px] font-bold uppercase tracking-caps text-gray-300 mb-1">
+          📝 Notas o Instrucciones Especiales
+        </label>
+        <input 
+          id="customer-notes" 
+          type="text" 
+          placeholder="Ej: Sin cebolla, salsas aparte, billete de $50.000 para cambio..." 
+          class="w-full bg-card-bg border border-border-soft focus:border-honey text-xs rounded-xl px-3 py-2 text-white placeholder-gray-500 outline-none"
+        >
+      </div>
+
+      <!-- Totales y Costo Estimado -->
+      <div class="pt-2 border-t border-border-soft/60 space-y-1">
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Subtotal productos:</span>
+          <span id="modal-subtotal" class="text-white font-semibold">$ 0 COP</span>
+        </div>
+        <div class="flex justify-between text-xs text-gray-400">
+          <span>Costo de domicilio:</span>
+          <span class="text-honey font-medium">Se confirma por WhatsApp (desde $5.000)</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-white pt-1">
+          <span>Total a pagar:</span>
+          <span id="modal-total" class="text-honey text-lg">$ 0 COP</span>
+        </div>
+      </div>
+
+      <!-- BOTÓN PRINCIPAL DE WHATSAPP CON MENSAJE AUTOMATIZADO -->
+      <button 
+        onclick="sendWhatsAppOrder()" 
+        class="w-full bg-whatsapp-green hover:bg-whatsapp-hover text-black font-extrabold text-sm uppercase tracking-caps py-3.5 px-4 rounded-full shadow-glow-whatsapp flex items-center justify-center gap-2 transition-all duration-200 hover:scale-[1.01] active:scale-95"
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+        <span>Enviar Pedido a WhatsApp</span>
+      </button>
+
+      <p class="text-[10px] text-center text-gray-400">
+        Se abrirá WhatsApp con el pedido listo y desglosado para enviar en 1 toque.
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==============================================================
+       MODAL PITCH B2B: BENEFICIOS PARA EL DUEÑO DEL RESTAURANTE
+       ============================================================== -->
+  <div id="pitch-modal" class="fixed inset-0 bg-black/85 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-card-bg border border-burnt-orange max-w-lg w-full rounded-3xl p-6 relative shadow-2xl text-left">
+      <button onclick="closePitchModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-lg">✕</button>
+      
+      <div class="inline-block bg-burnt-orange/20 border border-burnt-orange/50 text-honey text-[10px] font-bold uppercase tracking-caps px-3 py-1 rounded-full mb-3">
+        Guía Comercial para Vender este Servicio
+      </div>
+      
+      <h3 class="font-display text-3xl text-white uppercase tracking-wide mb-2">
+        ¿POR QUÉ EL DUEÑO TE COMPRARÁ ESTA PÁGINA?
+      </h3>
+      
+      <p class="text-xs text-gray-300 mb-4 leading-relaxed">
+        Cuando le muestres esta demo en su propio celular, destaca estos 4 argumentos demoledores:
+      </p>
+
+      <div class="space-y-3 text-xs">
+        <div class="bg-canvas p-3 rounded-xl border border-border-soft flex gap-3">
+          <div class="text-lg">💰</div>
+          <div>
+            <strong class="text-honey block mb-0.5">1. Ahorra 25% a 30% en Comisiones</strong>
+            <span class="text-gray-400">En Rappi deja hasta $8.000 por cada pedido. Con este sistema propio en WhatsApp, el 100% del dinero es para el local.</span>
+          </div>
+        </div>
+
+        <div class="bg-canvas p-3 rounded-xl border border-border-soft flex gap-3">
+          <div class="text-lg">⚡</div>
+          <div>
+            <strong class="text-honey block mb-0.5">2. Cero Notas de Voz y Cero Confusiones</strong>
+            <span class="text-gray-400">El cliente manda el pedido estructurado con cantidades, dirección exacta y método de pago listo en un solo mensaje.</span>
+          </div>
+        </div>
+
+        <div class="bg-canvas p-3 rounded-xl border border-border-soft flex gap-3">
+          <div class="text-lg">📈</div>
+          <div>
+            <strong class="text-honey block mb-0.5">3. Mayor Ticket Promedio</strong>
+            <span class="text-gray-400">Las fotos apetitosas y el flujo visual invitan al cliente a agregar bebidas, extras y postres que en un chat de texto olvidan pedir.</span>
+          </div>
+        </div>
+
+        <div class="bg-canvas p-3 rounded-xl border border-border-soft flex gap-3">
+          <div class="text-lg">👥</div>
+          <div>
+            <strong class="text-honey block mb-0.5">4. Base de Datos de Clientes Propia</strong>
+            <span class="text-gray-400">Cada cliente queda registrado en su WhatsApp para fidelizarlos en días flojos con promociones y estados.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 pt-4 border-t border-border-soft flex justify-end">
+        <button onclick="closePitchModal()" class="bg-burnt-orange hover:bg-orange-glow text-white text-xs font-bold uppercase tracking-caps px-5 py-2.5 rounded-full transition-all">
+          ¡Entendido, volver a la demo!
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==============================================================
+       LÓGICA JAVASCRIPT: CATÁLOGO, CARRITO Y GENERACIÓN DE WHATSAPP
+       ============================================================== -->
+  <script>
+    /* =====================================================================
+       1. CONFIGURACIÓN DEL NEGOCIO (¡Edita estos valores según el cliente!)
+       ===================================================================== */
+    const BUSINESS_CONFIG = {
+      name: "FUEGO & CARBÓN BARRANQUILLA",
+      slogan: "Sabor Quillero con to' los juguetes",
+      // ¡IMPORTANTE!: Número de WhatsApp con código de país (57 para Colombia)
+      // Ejemplo: 573000000000 (Sin signos de +, sin espacios ni guiones)
+      whatsapp: "573000000000",
+      address: "Cra 51B # 82-45, Alto Prado, Barranquilla",
+      deliveryZone: "Barranquilla y Área Metropolitana",
+      currency: "COP",
+      deliveryBaseNote: "Domicilio desde $5.000 según tu barrio"
+    };
+
+    /* =====================================================================
+       2. CATÁLOGO DE PRODUCTOS (Fácil de editar, agregar o cambiar precios)
+       ===================================================================== */
+    const PRODUCTS = [
+      // HAMBURGUESAS
+      {
+        id: "burger-costena",
+        name: "Hamburguesa La Costeña Brutal",
+        category: "hamburguesas",
+        categoryLabel: "Res al Carbón • Pan Brioche",
+        price: 27900,
+        badge: "👑 FAVORITA QUILLA",
+        description: "180g de carne de res angus al carbón, tajada gruesa de queso costeño asado a la plancha, tocineta ahumada crujiente, cebolla caramelizada, ripio de papa artesanal y tártara de la casa en pan brioche sellado.",
+        image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "burger-candela-smash",
+        name: "Doble Candela Smash",
+        category: "hamburguesas",
+        categoryLabel: "Doble Carne • Extra Queso",
+        price: 32500,
+        badge: "🔥 MÁS VENDIDA",
+        description: "Dos carnes smash de 120g con costra caramelizada, triple queso cheddar americano derretido, doble tocineta ahumada, pepinillos dulces y mayonesa ahumada de la casa.",
+        image: "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "burger-crispy-chicken",
+        name: "Pollo Crispy Currambero",
+        category: "hamburguesas",
+        categoryLabel: "Pechuga Apanada • Salsa Dulce",
+        price: 26900,
+        badge: "NUEVO",
+        description: "Pechuga de pollo apanada ultra crocante con mezcla de especias secretas, queso costeño apanado, ensalada coleslaw fresca, tocineta y miel con toque suave de sriracha.",
+        image: "https://images.unsplash.com/photo-1625813506062-0aeb1d7a094b?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // SALCHIPAPAS
+      {
+        id: "salchi-salvaje",
+        name: "Salchipapa Salvaje Mixta (Para 2)",
+        category: "salchipapas",
+        categoryLabel: "Alcanza para 2 personas",
+        price: 36900,
+        badge: "🏆 LA REINA DE LA CASA",
+        description: "Montaña de papas francesas crocantes, salchicha premium seleccionada, lomo fino de res asado en cubos, pechuga de pollo a la plancha, lluvia de queso costeño rallado, tocineta, maíz tierno dulce, salsa tártara y salsa de piña artesanal.",
+        image: "https://images.unsplash.com/photo-1576107232684-1279f3908594?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "salchi-costilla",
+        name: "Salchipapa Costilla Ahumada",
+        category: "salchipapas",
+        categoryLabel: "Cerdo BBQ • Maíz Dulce",
+        price: 38500,
+        badge: "TOP SABOR",
+        description: "Papas francesas doradas, salchicha ranchera, desmechado generoso de costillitas de cerdo en salsa BBQ ahumada, volcán de queso mozzarella gratinado y ripio de papa.",
+        image: "https://images.unsplash.com/photo-1585109649139-366815a0d713?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "salchi-clasica",
+        name: "Salchipapa Tradicional Callejera",
+        category: "salchipapas",
+        categoryLabel: "Clásica Barranquillera",
+        price: 21900,
+        badge: "ECONÓMICA",
+        description: "Papas francesas doradas en su punto, salchicha tradicional manguera en rodajas, abundante queso costeño fresco rallado, fosforitos de papa y dúo de salsa rosada y tártara.",
+        image: "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // PICADAS Y DESGRANADOS
+      {
+        id: "desgranado-especial",
+        name: "Super Desgranado Fuego & Queso",
+        category: "picadas",
+        categoryLabel: "Mazorca Tierna • Gratinado",
+        price: 34900,
+        badge: "🔥 FULL RECOMENDADO",
+        description: "Mazorca dulce tierna desgranada, pollo desmechado, carne de lomo, butifarra de Soledad salteada, tocineta crunch, fosforitos de papa y capa densa de queso costeño y mozzarella gratinados.",
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "picada-familiar",
+        name: "Picada Quillera Parrillera (3-4 Personas)",
+        category: "picadas",
+        categoryLabel: "Para Compartir",
+        price: 59000,
+        badge: "👨‍👩‍👧‍👦 COMBO FAMILIAR",
+        description: "Costillitas BBQ de cerdo, lomo de res jugoso, chicharrón carnudo crocante, butifarras soledeñas, chorizo parrillero, papas criollas doradas, bollo limpio y trío de salsas caseras.",
+        image: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80"
+      },
+
+      // BEBIDAS
+      {
+        id: "bebida-limonada-coco",
+        name: "Limonada de Coco Frappé Cremosa",
+        category: "bebidas",
+        categoryLabel: "Bebida Típica de la Costa",
+        price: 9500,
+        badge: "BIEN FRÍA",
+        description: "Preparada al instante con leche de coco natural, zumo de limón fresco, hielo frappé y servida con borde dulce.",
+        image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "bebida-aguila-fria",
+        name: "Cerveza Águila Original / Light 330ml",
+        category: "bebidas",
+        categoryLabel: "Vestida de Novia",
+        price: 6500,
+        badge: "HELADA",
+        description: "La consentida de Barranquilla, enfriada al punto perfecto para acompañar tu salchipapa o picada.",
+        image: "https://images.unsplash.com/photo-1608270191060-644781434316?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "bebida-gaseosa",
+        name: "Gaseosa Postobón Manzana / Colombiana 400ml",
+        category: "bebidas",
+        categoryLabel: "Botella Personal",
+        price: 5000,
+        badge: "REFRESCANTE",
+        description: "Postobón Manzana o Colombiana bien fría. Especifícanos tu sabor favorito en las notas.",
+        image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    /* =====================================================================
+       3. ESTADO GLOBAL DE LA APLICACIÓN (CARRITO Y FILTROS)
+       ===================================================================== */
+    let currentCategory = 'todos';
+    let searchQuery = '';
+    let cart = {}; // Formato: { [productId]: cantidad }
+
+    // Función auxiliar para formatear a Pesos Colombianos ($ COP)
+    function formatCOP(amount) {
+      return '$ ' + amount.toLocaleString('es-CO');
+    }
+
+    // Inicialización al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      // Actualizar número de WhatsApp en botón de navegación directo
+      const navWa = document.getElementById('nav-direct-wa');
+      if (navWa) {
+        navWa.href = `https://wa.me/${BUSINESS_CONFIG.whatsapp}?text=Hola!%20Quiero%20hacer%20un%20pedido%20en%20Barranquilla`;
+      }
+      renderProducts();
+      updateCartUI();
+    });
+
+    /* =====================================================================
+       4. RENDERIZADO DEL CATÁLOGO DE PRODUCTOS
+       ===================================================================== */
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const noResults = document.getElementById('no-results');
+      
+      const filtered = PRODUCTS.filter(item => {
+        const matchesCategory = (currentCategory === 'todos' || item.category === currentCategory);
+        const matchesSearch = !searchQuery || 
+          item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+          item.description.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      } else {
+        noResults.classList.add('hidden');
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const qtyInCart = cart[item.id] || 0;
+        
+        return `
+          <article class="bg-card-bg border border-border-soft hover:border-burnt-orange/50 rounded-2xl overflow-hidden shadow-card-elevated flex flex-col justify-between transition-all duration-300 hover:scale-[1.01] group">
+            
+            <!-- Imagen del Producto con Badges -->
+            <div class="relative h-48 sm:h-52 w-full overflow-hidden bg-card-subtle">
+              <img 
+                src="${item.image}" 
+                alt="${item.name}" 
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.src='https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80'"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-card-bg via-transparent to-black/30"></div>
+              
+              <!-- Badge Destacado -->
+              <span class="absolute top-3 left-3 bg-burnt-orange text-white text-[10px] font-black uppercase tracking-caps px-2.5 py-1 rounded-full shadow-md">
+                ${item.badge}
+              </span>
+
+              <!-- Badge Categoría / Subtítulo -->
+              <span class="absolute bottom-3 left-3 bg-black/75 backdrop-blur-sm border border-white/10 text-gray-200 text-[10px] uppercase tracking-ultra px-2.5 py-0.5 rounded-full font-bold">
+                ${item.categoryLabel}
+              </span>
+            </div>
+
+            <!-- Contenido y Descripción -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display text-2xl text-white tracking-wide uppercase leading-tight mb-1.5 group-hover:text-honey transition-colors">
+                  ${item.name}
+                </h3>
+                <p class="text-xs text-gray-300 leading-relaxed line-clamp-3 mb-4">
+                  ${item.description}
+                </p>
+              </div>
+
+              <!-- Fila de Precio y Botón de Agregar -->
+              <div class="pt-3 border-t border-border-soft/60 flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-[10px] uppercase tracking-caps text-gray-400 block font-semibold">Precio</span>
+                  <span class="font-black text-lg text-white">
+                    ${formatCOP(item.price)}
+                  </span>
+                </div>
+
+                <!-- Botón de Acción -->
+                <div class="flex items-center">
+                  ${qtyInCart > 0 ? `
+                    <div class="flex items-center bg-card-subtle border border-burnt-orange rounded-full p-1 gap-2">
+                      <button onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-full bg-border-soft hover:bg-burnt-orange text-white font-black text-xs flex items-center justify-center transition-colors">
+                        -
+                      </button>
+                      <span class="text-xs font-black text-white px-1">${qtyInCart}</span>
+                      <button onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-full bg-burnt-orange hover:bg-orange-glow text-white font-black text-xs flex items-center justify-center transition-colors">
+                        +
+                      </button>
+                    </div>
+                  ` : `
+                    <button 
+                      id="btn-add-${item.id}"
+                      onclick="addToCart('${item.id}')" 
+                      class="bg-burnt-orange hover:bg-orange-glow active:scale-95 text-white font-bold text-xs uppercase tracking-caps py-2.5 px-4 rounded-full shadow-glow-orange flex items-center gap-1.5 transition-all"
+                    >
+                      <span>+ Agregar</span>
+                    </button>
+                  `}
+                </div>
+              </div>
+
+            </div>
+
+          </article>
+        `;
+      }).join('');
+    }
+
+    /* =====================================================================
+       5. MANEJO DEL FILTRADO Y BÚSQUEDA
+       ===================================================================== */
+    function filterCategory(cat) {
+      currentCategory = cat;
+      
+      // Actualizar estilo visual de las pestañas
+      const pills = document.querySelectorAll('.cat-pill');
+      pills.forEach(pill => {
+        pill.classList.remove('active', 'bg-burnt-orange', 'text-white', 'shadow-glow-orange');
+        pill.classList.add('bg-card-bg', 'text-gray-300', 'border', 'border-border-soft');
+      });
+
+      const selectedBtn = Array.from(pills).find(btn => 
+        btn.getAttribute('onclick')?.includes(`'${cat}'`)
+      );
+      if (selectedBtn) {
+        selectedBtn.classList.remove('bg-card-bg', 'text-gray-300', 'border', 'border-border-soft');
+        selectedBtn.classList.add('active', 'bg-burnt-orange', 'text-white', 'shadow-glow-orange');
+      }
+
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      searchQuery = '';
+      document.getElementById('search-input').value = '';
+      filterCategory('todos');
+    }
+
+    /* =====================================================================
+       6. CONTROL DEL CARRITO DE COMPRAS
+       ===================================================================== */
+    function addToCart(productId) {
+      cart[productId] = (cart[productId] || 0) + 1;
+      
+      // Micro animación en el botón
+      const btn = document.getElementById(`btn-add-${productId}`);
+      if (btn) {
+        btn.innerHTML = '<span>¡Listo! ✓</span>';
+        btn.classList.add('bg-whatsapp-green', 'text-black');
+        setTimeout(() => {
+          renderProducts();
+          updateCartUI();
+        }, 300);
+      } else {
+        renderProducts();
+        updateCartUI();
+      }
+    }
+
+    function changeQty(productId, delta) {
+      if (!cart[productId]) return;
+      cart[productId] += delta;
+      if (cart[productId] <= 0) {
+        delete cart[productId];
+      }
+      renderProducts();
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      delete cart[productId];
+      renderProducts();
+      updateCartUI();
+    }
+
+    function calculateCartTotals() {
+      let totalCount = 0;
+      let totalPrice = 0;
+
+      for (const [id, qty] of Object.entries(cart)) {
+        const product = PRODUCTS.find(p => p.id === id);
+        if (product && qty > 0) {
+          totalCount += qty;
+          totalPrice += (product.price * qty);
+        }
+      }
+
+      return { totalCount, totalPrice };
+    }
+
+    function updateCartUI() {
+      const { totalCount, totalPrice } = calculateCartTotals();
+
+      // Badges
+      const navBadge = document.getElementById('nav-cart-badge');
+      const floatBadge = document.getElementById('floating-count-badge');
+      const floatItemsText = document.getElementById('floating-items-text');
+      const floatTotalPrice = document.getElementById('floating-total-price');
+      const floatingBar = document.getElementById('floating-cart-bar');
+
+      if (totalCount > 0) {
+        navBadge.innerText = totalCount;
+        navBadge.classList.remove('scale-0');
+        navBadge.classList.add('scale-100');
+
+        floatBadge.innerText = totalCount;
+        floatItemsText.innerText = `${totalCount} ${totalCount === 1 ? 'item' : 'items'}`;
+        floatTotalPrice.innerText = formatCOP(totalPrice);
+        
+        // Mostrar barra flotante
+        floatingBar.classList.remove('translate-y-32');
+      } else {
+        navBadge.classList.add('scale-0');
+        navBadge.classList.remove('scale-100');
+        
+        // Ocultar barra flotante
+        floatingBar.classList.add('translate-y-32');
+      }
+
+      // Renderizar el modal interno del carrito
+      renderCartDrawer();
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById('cart-items-container');
+      const modalSubtotal = document.getElementById('modal-subtotal');
+      const modalTotal = document.getElementById('modal-total');
+      
+      const { totalCount, totalPrice } = calculateCartTotals();
+      modalSubtotal.innerText = formatCOP(totalPrice);
+      modalTotal.innerText = formatCOP(totalPrice);
+
+      const itemsInCart = Object.entries(cart).map(([id, qty]) => {
+        const prod = PRODUCTS.find(p => p.id === id);
+        return { prod, qty };
+      }).filter(item => item.prod && item.qty > 0);
+
+      if (itemsInCart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 text-gray-400">
+            <span class="text-4xl block mb-2">🛒</span>
+            <p class="font-display text-2xl text-white">Tu carrito está vacío</p>
+            <p class="text-xs mt-1 text-gray-400">Agrega una hamburguesa, salchipapa o picada para continuar.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = itemsInCart.map(({ prod, qty }) => `
+        <div class="flex items-center justify-between gap-3 bg-canvas p-3 rounded-2xl border border-border-soft">
+          <img src="${prod.image}" alt="${prod.name}" class="w-14 h-14 object-cover rounded-xl flex-shrink-0" onerror="this.src='https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=200&q=80'">
+          
+          <div class="flex-1 min-w-0">
+            <h4 class="font-bold text-xs text-white truncate">${prod.name}</h4>
+            <div class="text-[11px] text-honey font-bold mt-0.5">
+              ${formatCOP(prod.price * qty)}
+            </div>
+            <div class="text-[10px] text-gray-400">
+              ${qty} x ${formatCOP(prod.price)}
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="flex items-center bg-card-bg border border-border-soft rounded-full p-0.5">
+              <button onclick="changeQty('${prod.id}', -1)" class="w-6 h-6 rounded-full bg-border-soft text-white font-bold text-xs flex items-center justify-center hover:bg-burnt-orange transition-colors">
+                -
+              </button>
+              <span class="text-xs font-bold text-white px-2">${qty}</span>
+              <button onclick="changeQty('${prod.id}', 1)" class="w-6 h-6 rounded-full bg-burnt-orange text-white font-bold text-xs flex items-center justify-center hover:bg-orange-glow transition-colors">
+                +
+              </button>
+            </div>
+
+            <button onclick="removeFromCart('${prod.id}')" class="text-gray-500 hover:text-red-400 p-1 text-xs" title="Eliminar">
+              ✕
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartModal() {
+      const backdrop = document.getElementById('cart-modal-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      const isHidden = backdrop.classList.contains('opacity-0');
+
+      if (isHidden) {
+        backdrop.classList.remove('opacity-0', 'pointer-events-none');
+        drawer.classList.remove('translate-y-full', 'sm:opacity-0', 'sm:pointer-events-none');
+        drawer.classList.add('translate-y-0', 'sm:opacity-100');
+        document.body.style.overflow = 'hidden';
+      } else {
+        backdrop.classList.add('opacity-0', 'pointer-events-none');
+        drawer.classList.add('translate-y-full', 'sm:opacity-0', 'sm:pointer-events-none');
+        drawer.classList.remove('translate-y-0', 'sm:opacity-100');
+        document.body.style.overflow = '';
+      }
+    }
+
+    /* =====================================================================
+       7. CONEXIÓN DIRECTA A WHATSAPP (GENERADOR DEL PEDIDO)
+       Construye el mensaje formal, limpio y listo para enviar.
+       ===================================================================== */
+    function sendWhatsAppOrder() {
+      const { totalCount, totalPrice } = calculateCartTotals();
+
+      if (totalCount === 0) {
+        alert("Tu carrito está vacío. Agrega al menos un producto delicioso del menú para continuar.");
+        return;
+      }
+
+      const name = document.getElementById('customer-name').value.trim();
+      const address = document.getElementById('customer-address').value.trim();
+      const payment = document.getElementById('payment-method').value;
+      const notes = document.getElementById('customer-notes').value.trim();
+
+      // Validación amigable
+      if (!name) {
+        alert("Por favor escribe tu nombre para saber a quién entregarle el pedido.");
+        document.getElementById('customer-name').focus();
+        return;
+      }
+
+      if (!address) {
+        alert("Por favor escribe tu dirección y barrio en Barranquilla.");
+        document.getElementById('customer-address').focus();
+        return;
+      }
+
+      // Construcción del mensaje para WhatsApp
+      let msg = `🔥 *¡NUEVO PEDIDO DESDE LA CARTA WEB!* 🔥\n`;
+      msg += `📍 *${BUSINESS_CONFIG.name}*\n\n`;
+      msg += `------------------------------------\n`;
+      msg += `📋 *RESUMEN DE PRODUCTOS:*\n`;
+
+      for (const [id, qty] of Object.entries(cart)) {
+        const prod = PRODUCTS.find(p => p.id === id);
+        if (prod && qty > 0) {
+          msg += `• *${qty}x* ${prod.name}\n`;
+          msg += `   Valor: ${formatCOP(prod.price * qty)}\n`;
+        }
+      }
+
+      msg += `------------------------------------\n`;
+      msg += `💰 *SUBTOTAL:* ${formatCOP(totalPrice)} COP\n`;
+      msg += `🛵 *DOMICILIO:* A liquidar según barrio\n\n`;
+
+      msg += `👤 *DATOS DEL CLIENTE:*\n`;
+      msg += `• *Nombre:* ${name}\n`;
+      msg += `• *Dirección y Barrio:* ${address}\n`;
+      msg += `• *Método de Pago:* ${payment}\n`;
+      if (notes) {
+        msg += `• *Notas Especiales:* ${notes}\n`;
+      }
+      msg += `\n¿Me confirman recepción y tiempo estimado de entrega por favor? ¡Muchas gracias! 🙌`;
+
+      // Enlace directo a WhatsApp
+      const encodedMsg = encodeURIComponent(msg);
+      const waUrl = `https://wa.me/${BUSINESS_CONFIG.whatsapp}?text=${encodedMsg}`;
+
+      // Abrir WhatsApp en pestaña nueva
+      window.open(waUrl, '_blank');
+    }
+
+    /* =====================================================================
+       8. MODAL DE PITCH COMERCIAL (PARA EL VENDEDOR/AGENCIA)
+       ===================================================================== */
+    function openPitchModal() {
+      document.getElementById('pitch-modal').classList.remove('hidden');
+    }
+    function closePitchModal() {
+      document.getElementById('pitch-modal').classList.add('hidden');
+    }
+    function closePitchBanner() {
+      document.getElementById('pitch-banner').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
